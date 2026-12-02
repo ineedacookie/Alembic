@@ -1,12 +1,12 @@
 # Alembic Brew on LAN
 
-Requires Node.js 24+ and npm. From this directory, run `npm ci` once to install dependencies, then:
+Requires Node.js 24+ and npm. From this directory, run:
 
 ```sh
 ./run
 ```
 
-The command stops the Alembic instance launched from this checkout, builds the game, and starts it in the foreground. Press Ctrl+C to stop it. The server detects the computer’s LAN IPv4 address at startup and prints the player and TV links. If several adapters are available, you can choose one with `ALEMBIC_HOST=192.168.1.25 ./run`. Run `./run` again if the computer’s IP changes. With no LAN address, it uses loopback.
+The first run installs dependencies and needs internet access. The command stops the Alembic instance launched from this checkout, builds the game, and starts it in the foreground. Press Ctrl+C to stop it. The server detects the computer’s LAN IPv4 address at startup and prints the player and TV links. If several adapters are available, you can choose one with `ALEMBIC_HOST=192.168.1.25 ./run`. Run `./run` again if the computer’s IP changes. With no LAN address, it uses loopback.
 
 Open the printed TV link in your LG TV’s web browser. The display opens a lobby and shows a four-digit code and QR invite. On a phone or laptop, scan the QR code or open the server address, select **Play on LAN**, and enter the code. Each player enters a name and chooses a potion color.
 
