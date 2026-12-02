@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": ["agent_injected.d.ts", "dist", "node_modules"]
+}

@@ -1,0 +1,67 @@
+#!/bin/sh
+set -eu
+cd -P -- "$(dirname -- "$0")"
+
+node_bin=$(command -v node)
+server="$PWD/dist/server.mjs"
+pidfile=.alembic.pid
+lock=.alembic-starting
+
+if ! mkdir "$lock" 2>/dev/null; then
+  echo 'Alembic is already starting from this checkout.' >&2
+  exit 1
+fi
+
+child=
+cleanup() {
+  if [ -n "$child" ]; then
+    kill -TERM "$child" 2>/dev/null || true
+    wait "$child" 2>/dev/null || true
+  fi
+  if [ -n "$lock" ]; then rmdir "$lock"; fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+is_alembic() {
+  case "$(ps -ww -p "$1" -o command= 2>/dev/null)" in
+    "node $server"|*/node" $server") return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+previous=$(cat "$pidfile" 2>/dev/null || true)
+case "$previous" in
+  ''|*[!0-9]*) ;;
+  *)
+    if is_alembic "$previous"; then
+      echo 'Stopping the previous Alembic server…'
+      kill -TERM "$previous" 2>/dev/null || true
+      for attempt in 1 2 3 4 5; do
+        if ! is_alembic "$previous"; then break; fi
+        sleep 1
+      done
+      if is_alembic "$previous"; then
+        echo 'The previous Alembic server is still stopping.' >&2
+        exit 1
+      fi
+    fi
+    ;;
+esac
+rm -f "$pidfile"
+
+npm run build
+"$node_bin" "$server" &
+child=$!
+for attempt in 1 2 3 4 5; do
+  if is_alembic "$child" || ! kill -0 "$child" 2>/dev/null; then break; fi
+  sleep 0.2
+done
+if is_alembic "$child"; then printf '%s\n' "$child" > "$pidfile"; fi
+rmdir "$lock"
+lock=
+result=0
+wait "$child" || result=$?
+child=
+exit "$result"

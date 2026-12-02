@@ -1,0 +1,119 @@
+{
+  "title": "Alembic Brew",
+  "language": [
+    "en"
+  ],
+  "hook": "Push your luck brewing potions",
+  "game_overview": "Draw ingredients from your pouch to fill a spiraling crucible track, balance volatile soot, and brew high-scoring elixirs across nine rounds.",
+  "artstyle": "fantasy",
+  "genre": "board_card",
+  "winning_condition": "Achieve the highest Victory Point total after 9 brewing rounds against Guild Rivals, or surpass your personal best score in Solo Challenge.",
+  "losing_condition": "Finish Round 9 with fewer Victory Points than the top Guild Rival, or miss the target Guild Rank threshold in Solo mode.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape",
+    "portrait"
+  ],
+  "input_methods": [
+    "touch",
+    "mouse",
+    "keyboard"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": true,
+  "mobile_playable": true,
+  "tv_playable": false,
+  "content_descriptors": [],
+  "controls": [
+    {
+      "input": "Drag from Bottom-Right Pouch (or Space / Enter)",
+      "action": "Press and hold the velvet pouch to pull a committed handful of 1-4 ingredient objects, then release anywhere to toss them into the cauldron (unless an active return ability lets you drop them back into the pouch)."
+    },
+    {
+      "input": "Hover / Move Pointer over Cauldron Spots",
+      "action": "Smoothly zooms any spiral track spot or placed ingredient chip by 1.5x for easy inspection."
+    },
+    {
+      "input": "S / Touch: Bottom-Middle Red Stop Seal",
+      "action": "Press the red Stop seal to lock your brew and step through round resolution."
+    },
+    {
+      "input": "F / Touch: Left Potion Flask",
+      "action": "Tap the large glowing Coolant Flask bottle on the left to return the latest Volatile Soot."
+    },
+    {
+      "input": "1-7 / Click / Touch: Market Stand Token",
+      "action": "Buy up to two distinct ingredient families (1, 2, or 4 value tokens) from unique Bazaar Market Stands."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Touch Controls Plan",
+      "content": "No virtual pad. Drag committed ingredient handfuls from the bottom-right Velvet Pouch and release anywhere to toss them into the Cauldron (with a Return-to-Pouch drop zone shown only when an active ability or Forecast permits returning a chip). Hovering cauldron spots scales them 1.5x for readability. Spot Size (S/M/L), Music/SFX toggles, and Rules live inside the Menu drawer.",
+      "summary": "Commit-on-draw pouch toss, 1.5x spot hover zoom, and consolidated Menu settings."
+    },
+    {
+      "title": "Design Pillars",
+      "content": "1. Escalating Tension: Every blind pouch draw heightens risk as Volatile Soot approaches the 7-point boil-over limit. 2. Synergistic Bag-Building: Combining distinct botanicals and mineral tokens unlocks chain reactions on the spiral track. 3. Modular Multi-Cauldron Engine: Every participant owns an isolated CauldronPlayerState so local AI rivals today and multiplayer sessions in the future share identical state logic.",
+      "summary": "Tactile push-your-luck tension, pouch-building synergy, and clean multi-cauldron architecture."
+    },
+    {
+      "title": "Core Loop",
+      "content": "Every player starts Round 1 with 9 chips (4x Soot-1, 2x Soot-2, 1x Soot-3, 1x Potato-1, 1x Moonfern-1). Round Progression: Round 1 opens Potato, Dewbell, Moonfern, Scarab, Suncomb; Round 2 unlocks Citron + activates Tail-Wind catch-up stones; Round 3 unlocks Starcap; Round 6 adds +1 Soot-1 to every pouch. Each round: (1) Guild Forecast & Tail-Wind placement ahead of Start Drop. (2) Brewing on the 0-33 spiral path (scoring spot = next empty spot after last placed chip; Spot 33 awards 15 VP + 35 Coins). Coolant Flask returns a just-drawn Soot only while Soot <= 7 (disabled on fatal >7 boil-over). Boiled-over players forfeit Bonus Die and choose VP OR Coins. (3) 6-Step Resolution: A) Bonus Die for furthest non-busted brewer(s); B) End-of-round Scarab, Moonfern, Starcap effects; C) Space Shards; D) Victory Points; E) Bazaar Market (max 2 chips of 2 different families, unspent coins expire); F) Spend 2 Shards repeatedly for +1 Start Drop or Coolant Flask refill, then clear Tail-Wind stones and return chips. Round 9 converts every 5 unspent Coins and 2 unspent Shards into +1 VP.",
+      "summary": "Nine rounds with 9-chip start, Round 2/3/6 events, Tail-Wind catch-up, and 6-step evaluation."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "1. 0-33 Apothecary Spiral Path: Connected by a glowing potion-current filigree stream from center Spot 0 to rim Spot 33 (15 VP + 35 Coins). Scoring Spot is the next empty spot after your last placed chip. 2. Start Drop & Tail-Wind Markers: Every player owns a golden Start Drop marker showing their permanent starting spot (advanced by 2 Aether Shards or Scarab/Starcap/Bonus Die). In Rounds 2-9, trailing players receive a teal winged Tail-Wind stone ahead of Start Drop connected by a visible dotted trail. 3. Starting Pouch & Unlocks: 9 chips at start; Citron unlocks Round 2, Starcap Round 3, +1 Soot-1 in Round 6. 4. N-Player Dynamic Market Stock & Exact Costs (Set 1): Potato (3c, +1 Spot); Dewbell (5/10/19c); Suncomb (6/10/16c); Citron (8/12/18c); Moonfern (4/8/14c); Starcap (9c); Scarab (10c).",
+      "summary": "0-33 apothecary spiral path, Start Drop & Tail-Wind catch-up markers, N-player market stock, and 8 ingredients."
+    },
+    {
+      "title": "Modular Multi-Cauldron Architecture",
+      "content": "All game state is partitioned into an array of CauldronPlayerState objects (player 0 = human, players 1..N = configurable AI Guild Rivals with independent cauldrons). Each CauldronPlayerState encapsulates its own pouch inventory, drawn track tokens, cauldron cursor position, ladle offset, volatile soot sum, boiled-over flag, coolant flask state, coins, aether shards, victory points, and tail-wind offset. Rendering, AI decision policies, and turn resolution operate purely on individual CauldronPlayerState records, making future multi-human or networked seat expansion a drop-in controller swap.",
+      "summary": "Isolated per-player cauldron state array engineered for effortless future multiplayer expansion."
+    },
+    {
+      "title": "Movement & Scrolling Alignment",
+      "content": "Scrolling Axis: None (Static orthogonal top-down apothecary workbench). Asset Orientation: All cauldron tracks, tokens, vials, and market tiles render flat top-down (90-degree orthogonal overhead view) with subtle drop shadows. Dynamic Cauldron Resizing: The central cauldron and its internal 0-33 spiral track automatically measure the free viewport space between the top bar, left Standings/Shard Bowl, right Soot Thermometer, and bottom Flask/STOP/Pouch props—expanding generously on wide desktop screens and shrinking cleanly on mobile/tablet screens with zero overlap.",
+      "summary": "Static orthogonal top-down tabletop board with dynamic viewport-aware cauldron resizing."
+    },
+    {
+      "title": "Visual Hierarchy & Layering",
+      "content": "Unified Theme & Material System: Every screen—Title Almanac, Active Workbench, Guild Standings, Forecast Scroll, Pouch Breakdown, Resolution Steps 1-4 & 6 (clean crease-free aged parchment with sepia ink), Step 5 Timber & Lantern Market, 4-Page Leather Grimoire, Menu Drawer, and Round 9 Proclamation—uses one cohesive palette of warm oak timber, aged vellum parchment, burnished brass rivets, and crimson wax seals. Minimalist Copy: All labels, Forecast modifiers, Market Stand rule lines, Handbook entries, and Resolution prompts use ultra-concise, icon-supported phrasing so the entire game reads cleanly at a glance.",
+      "summary": "Unified candlelit medieval apothecary theme across all screens with concise, intuitive minimal-word UI."
+    },
+    {
+      "title": "Characters & Enemies",
+      "content": "Player: Guild Apprentice operating an independent brass crucible. Local AI Rivals (toggleable 1-2 opponents or Solo mode): Master Lyra (cautious Azure Dewbell & Moonfern specialist) and Master Orin (aggressive Gilded Suncomb & Emberroot risk-taker). Each rival maintains a visible live mini-cauldron summary showing their current track position, volatility risk, and score.",
+      "summary": "Guild Apprentice player competing against Master Lyra and Master Orin."
+    },
+    {
+      "title": "Fairness Tools",
+      "content": "1. Live Pouch Inspector: Displays exact remaining counts and draw bust probability percentage before each draw. 2. Volatility Meter: Clear 0/7 to 7/7 segmented gauge showing exact remaining safety margin. 3. Tail-Wind Catch-Up: Before each round, players trailing the leader on the Victory Point track receive Tail-Wind bonus spots ahead of their Start Drop. 4. Market Previews: Viewing any market stand shows exact cost, spot value, and ability.",
+      "summary": "Live pouch odds breakdown, volatility danger gauge, and Tail-Wind catch-up steps."
+    },
+    {
+      "title": "Juice & Game Feel",
+      "content": "Anticipation Juice: The burlap-velvet pouch jiggles on hover/tap while the bubbling Soot thermometer trembles and emits steam near 7 Soot. State Change Juice: Drawn chips arc and plop onto the spiral crucible track with spring bounce and colored potion bubble splashes. Impact Juice: Boiling over triggers a comedic puff of swirling purple smoke and cauldron wobble, while safe brews shower gold coins, Aether Shards, and animated Bonus Die rolls.",
+      "summary": "Bouncing chip plops with colored bubbles, trembling high-soot cauldron wobble, and comedic purple smoke boil-overs."
+    },
+    {
+      "title": "Social Mechanics & Audience",
+      "content": "Designed for fans of tactile push-your-luck and bag-building tabletop games, featuring local score records, configurable AI rival count (0-2 rivals), and optional Recipe Sets (Standard Apprentice Set vs. Grandmaster Set) for high replayability.",
+      "summary": "Accessible tabletop strategy for casual and hobby board-game fans."
+    },
+    {
+      "title": "Accessibility",
+      "content": "Menu Accessibility Suite: (1) Text Size selector (Small [current baseline] / Medium / Large) scales UI text legibility cleanly across the HUD, Standings, Market, Grimoire, and Resolution cards. (2) High-Contrast Mode sharpens text, spot numerals, and borders. (3) Reduced Motion calms animations and screen shake. (4) Colorblind Cues display distinct family badges alongside unique token artwork, plus full mouse, touch, and keyboard bindings.",
+      "summary": "Text Size (Small / Medium / Large), High Contrast, Reduced Motion, and Colorblind Cues inside Menu."
+    },
+    {
+      "title": "Structural Integrity",
+      "content": "Single-Screen Non-Scrolling Title Layout -> Interactive 4-Page Leather-Bound Alchemist's Grimoire Handbook (Page 1: Quick Reference Sheet with 3-step Core Rules & 2-column 8-ingredient cheat-sheet; Pages 2-4: Detailed Recipe Entries with 1/2/4 value chips, Apprentice/Grandmaster rules, and Alchemist's Tips; bookmark tabs, Prev/Next buttons, swipe & arrow-key flipping) -> 9-Round Loop (Forecast -> Brew -> 6-Step Resolution -> Market) -> Round 9 Final Victory Summary with localStorage persistence.",
+      "summary": "Single-viewport Apothecary Almanac title screen, 4-page interactive Alchemist's Grimoire handbook, 9-Round Gameplay Loop, and Round 9 Summary."
+    }
+  ]
+}

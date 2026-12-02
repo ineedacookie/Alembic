@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alembic Brew TV Display</title>
+    <link rel="stylesheet" href="DISPLAY_CSS">
+    <script defer src="DISPLAY_JS"></script>
+  </head>
+  <body>
+    <main class="tv">
+      <header class="tv-header">
+        <p>Alembic Brew</p>
+        <p id="connection" role="status">Opening lobby…</p>
+      </header>
+      <section class="tv-lobby" id="lobby" hidden>
+        <div class="tv-panel tv-join">
+          <h1>Scan to join</h1>
+          <img id="qr" alt="QR code for joining the lobby" width="256" height="256">
+          <p class="tv-code" id="code" aria-label="Lobby code"></p>
+          <p class="tv-join-address" id="join-address"></p>
+        </div>
+        <div class="tv-panel tv-roster">
+          <h2>Guild Lobby</h2>
+          <p id="connected"></p>
+          <ul class="tv-players" id="lobby-players"></ul>
+          <p id="lobby-status"></p>
+        </div>
+      </section>
+      <section id="game" hidden>
+        <div class="tv-stage">
+          <div>
+            <p id="round"></p>
+            <h1 id="phase"></h1>
+          </div>
+          <div class="tv-progress">
+            <p id="progress"></p>
+            <p id="clock" class="tv-clock" role="timer"></p>
+          </div>
+        </div>
+        <div class="tv-winner tv-panel" id="winner-panel" hidden>
+          <h2 id="winner-label"></h2>
+          <p id="winner"></p>
+          <p id="next-lobby" role="timer"></p>
+        </div>
+        <div class="tv-panel tv-board">
+          <h2>Leaderboard</h2>
+          <ol class="tv-players" id="leaderboard"></ol>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
